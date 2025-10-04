@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuolyTech - Innovation at Scale</title>
+    <style>
+        :root {
+            --primary-color: #0066ff;
+            --secondary-color: #003d99;
+            --accent-color: #00d4ff;
+            --dark-bg: #0a0a0a;
+            --light-bg: #1a1a1a;
+            --text-light: #ffffff;
+            --text-gray: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(0, 102, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) translateX(0);
+            }
+            to {
+                transform: translateY(-100vh) translateX(100px);
+            }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 5rem 5%;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            background: var(--light-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .portfolio-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover .portfolio-image img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0, 102, 255, 0.9), rgba(0, 212, 255, 0.9));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid white;
+            border-radius: 25px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .portfolio-links a:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-content p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(0, 102, 255, 0.2);
+            color: var(--accent-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .portfolio-footer {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .btn-outline {
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.75rem 2rem;
+            border: 2px solid var(--accent-color);
+            border-radius: 25px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: var(--dark-bg);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 5%;
+            background: var(--light-bg);
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            background: var(--dark-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .contact-form button {
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .contact-form button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">QuolyTech</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <h1>QuolyTech</h1>
+            <p>Transforming Ideas into Digital Reality</p>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>Web Development</h3>
+                <p>Custom web applications built with cutting-edge technologies for optimal performance and user experience.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Mobile Solutions</h3>
+                <p>Native and cross-platform mobile applications that deliver seamless experiences across all devices.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">☁️</div>
+                <h3>Cloud Infrastructure</h3>
+                <p>Scalable cloud solutions and DevOps services to ensure your applications run smoothly at any scale.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3>AI & Machine Learning</h3>
+                <p>Intelligent solutions powered by artificial intelligence to automate and optimize your business processes.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔒</div>
+                <h3>Cybersecurity</h3>
+                <p>Comprehensive security solutions to protect your digital assets and ensure data privacy.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Data Analytics</h3>
+                <p>Transform your data into actionable insights with our advanced analytics and visualization tools.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <h2 class="section-title">Our Portfolio</h2>
+        <div class="portfolio-grid">
+            <!-- 1  – Dentist Website -->
+            <div class="portfolio-item">
+                <div class="portfolio-image">
+                    <img src="page-sections/portfolio-sections/images-portfolio/Dentist.png" alt="Dentist Website">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-links">
+                            <a href="https://quolytech-rgb.github.io/Dentist-website/" target="_blank" class="btn-secondary">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-content">
+                    <h3>DentalCare Clinic</h3>
+                    <p>Modern, calming web presence for dental practices with on-line booking.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2  – Restaurant Website -->
+            <div class="portfolio-item">
+                <div class="portfolio-image">
+                    <img src="page-sections/portfolio-sections/images-portfolio/Restourant.jpg" alt="Restaurant Website">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-links">
+                            <a href="https://quolytech-rgb.github.io/restorant-website/" target="_blank" class="btn-secondary">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-content">
+                    <h3>Gourmet Heaven</h3>
+                    <p>Full-featured restaurant site with menu, reservations and on-line ordering.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3  – Architect / Interior Website -->
+            <div class="portfolio-item">
+                <div class="portfolio-image">
+                    <img src="page-sections/portfolio-sections/images-portfolio/Architect.jpg" alt="Architect Website">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-links">
+                            <a href="https://quolytech-rgb.github.io/ARCHITECT_WEBSITE/" target="_blank" class="btn-secondary">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-content">
+                    <h3>Elegant Interior</h3>
+                    <p>Showcase platform for an award-winning interior-design studio.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">Framer-Motion</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4  – Café Website -->
+            <div class="portfolio-item">
+                <div class="portfolio-image">
+                    <img src="page-sections/portfolio-sections/images-portfolio/Caffe.jpg" alt="Café Website">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-links">
+                            <a href="https://quolytech-rgb.github.io/CAFFE/" target="_blank" class="btn-secondary">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-content">
+                    <h3>City Coffee</h3>
+                    <p>Cosy café site with story section, menu and subscription service.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">HTML5</span><span class="tag">SCSS</span><span class="tag">jQuery</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5  – Car Rental / B2B Portal -->
+            <div class="portfolio-item">
+                <div class="portfolio-image">
+                    <img src="page-sections/portfolio-sections/images-portfolio/Autobuba.jpg" alt="Autobuba Dashboard">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-links">
+                            <a href="https://autobuba.com/dashboard/" target="_blank" class="btn-secondary">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-content">
+                    <h3>Autobuba</h3>
+                    <p>Car-rental & purchase platform with real-time fleet management.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">WordPress</span><span class="tag">PHP</span><span class="tag">MySQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6  – Mobile-App Shell (placeholder img) -->
+            <div class="portfolio-item">
+                <div class="portfolio-image">
+                    <img src="page-sections/portfolio-sections/images-portfolio/mobile-shell.png" alt="Mobile App UI">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-links">
+                            <a href="#" class="btn-secondary">Case Study</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-content">
+                    <h3>Delivery Tracker</h3>
+                    <p>Cross-platform mobile UI for last-mile logistics (React-Native).</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">React-Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span>
+                    </div>
+                </div>
+            </div>
+        </div><!-- /portfolio-grid -->
+
+        <div class="portfolio-footer">
+            <a href="https://github.com/quolytech-rgb" target="_blank" class="btn-outline">View All Projects on GitHub</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 QuolyTech. All rights reserved. | quolytech@gmail.com | +355 68 40 55 007</p>
+    </footer>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
